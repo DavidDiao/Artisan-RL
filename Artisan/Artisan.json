@@ -1,16 +1,15 @@
 {
-  "Author": "Taurenkey (Puni.sh)",
+  "Author": "Taurenkey (Puni.sh), DavidDiao",
   "Name": "Artisan",
-  "Punchline": "A 'simple' crafting plugin.",
-  "Description": "The all-in-one crafting plugin.",
+  "Punchline": "A 'simple' crafting plugin with an integrated RL solver.",
+  "Description": "The all-in-one crafting plugin, extended with a pure-C# reinforcement learning crafting solver.",
   "InternalName": "Artisan",
   "ApplicableVersion": "any",
   "IconUrl": "https://s3.puni.sh/media/plugin/6/icon-3h8wd5b9qr.png",
   "Tags": [
     "crafting"
   ],
-  "RepoUrl": "https://github.com/PunishXIV/Artisan",
+  "RepoUrl": "https://github.com/DavidDiao/Artisan-RL",
   "DalamudApiLevel": 15,
-  "DownloadLinkTesting": "https://love.puni.sh/plugins/Artisan/Testing/latest.zip",
-  "ChangeLog": "- Check out the \"What's new\" button in the main window for details."
+  "ChangeLog": "- Integrated RL crafting solver (Auto / Safe / Speed modes) with endgame lookahead and anti-fail safety shield."
 }

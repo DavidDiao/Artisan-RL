@@ -1,0 +1,24 @@
+[
+  {
+    "Author": "Taurenkey (Puni.sh), DavidDiao",
+    "Name": "Artisan",
+    "Punchline": "A 'simple' crafting plugin with an integrated RL solver.",
+    "Description": "The all-in-one crafting plugin, extended with a pure-C# reinforcement learning crafting solver.",
+    "InternalName": "Artisan",
+    "AssemblyVersion": "5.0.3.1",
+    "RepoUrl": "https://github.com/DavidDiao/Artisan-RL",
+    "ApplicableVersion": "any",
+    "DalamudApiLevel": 15,
+    "IconUrl": "https://s3.puni.sh/media/plugin/6/icon-3h8wd5b9qr.png",
+    "Tags": [
+      "crafting"
+    ],
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "DownloadCount": 0,
+    "LastUpdate": 1766544000,
+    "DownloadLinkInstall": "https://github.com/DavidDiao/Artisan-RL/releases/latest/download/Artisan-RL.zip",
+    "DownloadLinkUpdate": "https://github.com/DavidDiao/Artisan-RL/releases/latest/download/Artisan-RL.zip",
+    "DownloadLinkTesting": "https://github.com/DavidDiao/Artisan-RL/releases/latest/download/Artisan-RL.zip"
+  }
+]

@@ -1,0 +1,99 @@
+name: Build and Package Artisan-RL
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Initialize required submodules
+        shell: pwsh
+        run: |
+          git submodule update --init --depth 1 PunishLib KamiToolKit
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Download Dalamud Release SDK
+        shell: pwsh
+        run: |
+          $info = Invoke-RestMethod -Uri "https://kamori.goats.dev/Dalamud/Release/VersionInfo?track=release"
+          Write-Host "Dalamud version: $($info.assemblyVersion) -> $($info.downloadUrl)"
+          $zipPath = Join-Path $PWD "dalamud.zip"
+          Invoke-WebRequest -Uri $info.downloadUrl -OutFile $zipPath
+          $devDir = Join-Path $PWD "dalamud_dev"
+          Expand-Archive -Path $zipPath -DestinationPath $devDir -Force
+          Remove-Item $zipPath -Force
+          if (-not (Test-Path (Join-Path $devDir "Dalamud.dll"))) {
+            throw "Dalamud.dll not found in extracted SDK"
+          }
+
+      - name: Build Artisan-RL (Release)
+        shell: pwsh
+        run: |
+          $devDir = (Join-Path $PWD "dalamud_dev") + "\"
+          $env:DALAMUD_HOME = $devDir
+          $bytes = [System.IO.File]::ReadAllBytes((Join-Path $devDir "Dalamud.dll"))
+          $ascii = [System.Text.Encoding]::ASCII.GetString($bytes)
+          $tfm = "net10.0-windows7.0"
+          if ($ascii -match "\.NETCoreApp,Version=v9\.0") {
+            $tfm = "net9.0-windows7.0"
+          } elseif ($ascii -match "\.NETCoreApp,Version=v8\.0") {
+            $tfm = "net8.0-windows7.0"
+          }
+          Write-Host "Building with TargetFramework=$tfm, DalamudLibPath=$devDir"
+          dotnet build Artisan\Artisan.csproj `
+            -c Release `
+            -p:DalamudLibPath="$devDir" `
+            -p:TargetFramework="$tfm" `
+            -p:RestorePackagesWithLockFile=false
+
+      - name: Package Artisan-RL.zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          $pkgZip = "Artisan\bin\Release\Artisan\latest.zip"
+          if (Test-Path $pkgZip) {
+            Copy-Item $pkgZip "dist\Artisan-RL.zip" -Force
+            Write-Host "Using DalamudPackager archive: $pkgZip"
+          } else {
+            Compress-Archive -Path "Artisan\bin\Release\*" -DestinationPath "dist\Artisan-RL.zip" -Force
+            Write-Host "Created fallback archive from Artisan\bin\Release"
+          }
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path "dist\Artisan-RL.zip"))
+          try {
+            $entries = $zip.Entries | ForEach-Object { $_.FullName }
+            Write-Host "Archive entry count: $($entries.Count)"
+            if (-not ($entries -match "Artisan\.dll")) { throw "Artisan.dll missing from archive" }
+            if (-not ($entries -match "rl_policy_v3\.bin")) { throw "rl_policy_v3.bin missing from archive" }
+          } finally {
+            $zip.Dispose()
+          }
+          Get-Item "dist\Artisan-RL.zip" | Format-List Name, Length
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Artisan-RL
+          path: dist/Artisan-RL.zip
+          retention-days: 30
+
+      - name: Create GitHub Release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/Artisan-RL.zip
+          generate_release_notes: true
