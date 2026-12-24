@@ -233,6 +233,7 @@ namespace Artisan.RawInformation
         {
             if (skill == Skills.TouchCombo) return "Touch Combo";
             if (skill == Skills.TouchComboRefined) return "Touch Combo (Refined Touch Route)";
+            if (skill == Skills.AbandonCraft) return "Abandon Craft";
             var id = skill.ActionId(ECommons.ExcelServices.Job.CRP);
             return id == 0 ? "Artisan Recommendation" : id < 100000 ? Svc.Data.GetExcelSheet<Action>(language)[id].Name.ToString() : Svc.Data.GetExcelSheet<CraftAction>(language)[id].Name.ToString();
         }
@@ -251,14 +252,15 @@ namespace Artisan.RawInformation
 
         public static string GetSkillDescription(this Skills skill)
         {
+            if (skill == Skills.AbandonCraft) return "Immediately abandons a doomed craft to save time.";
             var id = skill.ActionId(ECommons.ExcelServices.Job.CRP);
             string description = id == 0 ? "" : id < 100000 ? Svc.Data.GetExcelSheet<ActionTransient>(LuminaSheets.Language).GetRow(id).Description.ToDalamudString().ToString() : LuminaSheets.CraftActions[id].Description.ToDalamudString().ToString();
             description = skill switch
             {
-                Skills.BasicSynthesis => description.Replace($": %", $": 100%/120%").Replace($"効率：", $"効率：100/120").Replace($"Effizienz: ", $"Effizienz: 100/120"),
-                Skills.CarefulSynthesis => description.Replace($": %", $": 150%/180%").Replace($"効率：", $"効率：150/180").Replace($"Effizienz: ", $"Effizienz: 150/180"),
-                Skills.RapidSynthesis => description.Replace($": %", $": 250%/500%").Replace($"効率：", $"効率：250/500").Replace($"Effizienz: ", "Effizienz: 250/500"),
-                Skills.Groundwork => description.Replace($": %", $": 300%/360%").Replace($"効率：", $"効率：300/360").Replace("Effizienz: ", "Effizienz: 300/360"),
+                Skills.BasicSynthesis => description.Replace($": %", $": 100%/120%").Replace($"効率：", $"効率：100/120").Replace($"效率：", $"效率：100%/120%").Replace($"Effizienz: ", $"Effizienz: 100/120"),
+                Skills.CarefulSynthesis => description.Replace($": %", $": 150%/180%").Replace($"効率：", $"効率：150/180").Replace($"效率：", $"效率：150%/180%").Replace($"Effizienz: ", $"Effizienz: 150/180"),
+                Skills.RapidSynthesis => description.Replace($": %", $": 250%/500%").Replace($"効率：", $"効率：250/500").Replace($"效率：", $"效率：250%/500%").Replace($"Effizienz: ", "Effizienz: 250/500"),
+                Skills.Groundwork => description.Replace($": %", $": 300%/360%").Replace($"効率：", $"効率：300/360").Replace($"效率：", $"效率：300%/360%").Replace("Effizienz: ", "Effizienz: 300/360"),
                 _ => description
             };
             return description;

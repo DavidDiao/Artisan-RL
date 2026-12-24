@@ -160,7 +160,9 @@ public static class Simulator
     private static int ResultSettingsKey() => HashCode.Combine(
         HashCode.Combine(P.Config.MaxPercentage, P.Config.SolverCollectibleMode, P.Config.StandardOpener, P.Config.UseTricksGood, P.Config.UseTricksExcellent, P.Config.UseSpecialist, P.Config.MaxIQPrepTouch),
         HashCode.Combine(P.Config.StandardMMUses, P.Config.StandardMMSteps, P.Config.StandardSolverLookahead, P.Config.ExpertSolverLookahead),
-        HashCode.Combine(P.Config.AutoDelay, P.Config.DelayRecommendation, P.Config.RecommendationDelay, P.Config.ReplicateMacroDelay));
+        HashCode.Combine(P.Config.AutoDelay, P.Config.DelayRecommendation, P.Config.RecommendationDelay, P.Config.ReplicateMacroDelay),
+        HashCode.Combine(P.Config.RLSolverConfig.PreferRLByDefault, P.Config.RLSolverConfig.AutoSceneAdaptation, P.Config.RLSolverConfig.EnforceZeroFailOnRegular,
+                         P.Config.RLSolverConfig.EnableMonteCarloLookahead, P.Config.RLSolverConfig.MonteCarloRollouts, P.Config.RLSolverConfig.ManualMaterialWeight));
 
     /// <summary>
     ///     The one-line simulated result shown under a recipe. Recipe windows draw this every frame, and the standard
@@ -349,7 +351,7 @@ public static class Simulator
         next.ExpertEmergency = step.ExpertEmergency; // set directly by the expert solver
         next.ExpertMiracleTrigger = step.ExpertMiracleTrigger; // set directly by the expert solver
         next.SteadyHandCharges = action == Skills.SteadyHand ? step.SteadyHandCharges - 1 : step.SteadyHandCharges;
-        next.SteadyHandLeft = action == Skills.SteadyHand ? 3 : Math.Max(0, step.SteadyHandLeft - 1);
+        next.SteadyHandLeft = action == Skills.SteadyHand ? 3 : GetOldBuffDuration(step.SteadyHandLeft, action);
         next.SteadyHandsUsed = action == Skills.SteadyHand ? step.SteadyHandsUsed + 1 : step.SteadyHandsUsed;
 
         if (step.FinalAppraisalLeft > 0 && next.Progress >= craft.CraftProgress)
@@ -360,17 +362,24 @@ public static class Simulator
             next.RemainingCP = Math.Min(craft.StatCP, next.RemainingCP + 20);
 
         // assume these can't fail
-        next.Durability = step.Durability - GetDurabilityCost(step, action);
-        if (next.Durability > 0)
+        if (action == Skills.AbandonCraft)
         {
-            int repair = 0;
-            if (action == Skills.MastersMend)
-                repair += 30;
-            if (action == Skills.ImmaculateMend)
-                repair = craft.CraftDurability;
-            if (step.ManipulationLeft > 0 && action != Skills.Manipulation && !SkipUpdates(action) && next.Progress < craft.CraftProgress)
-                repair += 5;
-            next.Durability = Math.Min(craft.CraftDurability, next.Durability + repair);
+            next.Durability = 0;
+        }
+        else
+        {
+            next.Durability = step.Durability - GetDurabilityCost(step, action);
+            if (next.Durability > 0)
+            {
+                int repair = 0;
+                if (action == Skills.MastersMend)
+                    repair += 30;
+                if (action == Skills.ImmaculateMend)
+                    repair = craft.CraftDurability;
+                if (step.ManipulationLeft > 0 && action != Skills.Manipulation && !SkipUpdates(action) && next.Progress < craft.CraftProgress)
+                    repair += 5;
+                next.Durability = Math.Min(craft.CraftDurability, next.Durability + repair);
+            }
         }
 
         next.Condition = action is Skills.FinalAppraisal or Skills.HeartAndSoul ? step.Condition : GetNextCondition(craft, step, nextStateRoll);
@@ -428,6 +437,7 @@ public static class Simulator
         Skills.QuickInnovation => step.QuickInnoLeft > 0 && step.InnovationLeft == 0,
         Skills.MaterialMiracle => step.MaterialMiracleCharges > 0 && !step.MaterialMiracleActive,
         Skills.SteadyHand => step.SteadyHandCharges > 0,
+        Skills.AbandonCraft => step.Index >= 4,
         _ => true
     } && craft.StatLevel >= MinLevel(action) && step.RemainingCP >= GetCPCost(step, action);
 
@@ -451,6 +461,7 @@ public static class Simulator
                 Skills.QuickInnovation => !craft.Specialist ? "You are not a specialist" : Crafting.DelineationCount() == 0 ? "You have run out of Delineations." : step.QuickInnoLeft == 0 ? "You don't have Quick Innovation available anymore for this craft" : step.InnovationLeft > 0 ? "You have an Innovation buff" : "",
                 Skills.MaterialMiracle => !craft.MissionHasMaterialMiracle ? "This craft cannot use Material Miracle" : step.MaterialMiracleActive ? "You already have Material Miracle active" : step.MaterialMiracleCharges == 0 ? "You have no more Material Miracle charges" : "",
                 Skills.SteadyHand => !craft.MissionHasSteadyHand ? "This craft cannot use Steady Hand" : step.SteadyHandCharges == 0 ? "You have no more Steady Hand charges" : "",
+                Skills.AbandonCraft => "Only available from step 4 onward to abandon a doomed craft.",
                 // Anything else can only be unusable for lack of CP or level; the CP case is named below
                 _ => "",
             };
@@ -464,7 +475,7 @@ public static class Simulator
         return false;
     }
 
-    public static bool SkipUpdates(Skills action) => action is Skills.CarefulObservation or Skills.FinalAppraisal or Skills.HeartAndSoul or Skills.MaterialMiracle or Skills.QuickInnovation;
+    public static bool SkipUpdates(Skills action) => action is Skills.CarefulObservation or Skills.FinalAppraisal or Skills.HeartAndSoul or Skills.MaterialMiracle or Skills.QuickInnovation or Skills.AbandonCraft;
     public static bool ConsumeHeartAndSoul(Skills action) => action is Skills.IntensiveSynthesis or Skills.PreciseTouch or Skills.TricksOfTrade;
 
     public static double GetSuccessRate(StepState step, Skills action)

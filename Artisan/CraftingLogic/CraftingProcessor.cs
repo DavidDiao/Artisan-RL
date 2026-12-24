@@ -65,6 +65,7 @@ public static class CraftingProcessor
 
     public static void Setup()
     {
+        SolverDefinitions.Add(new Solvers.RL.DynamicRLSolverDefinition());
         SolverDefinitions.Add(new StandardSolverDefinition());
         SolverDefinitions.Add(new ProgressOnlySolverDefinition());
         SolverDefinitions.Add(new ExpertSolverDefinition());

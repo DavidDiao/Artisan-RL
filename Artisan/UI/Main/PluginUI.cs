@@ -977,6 +977,14 @@ namespace Artisan.UI
                     P.Config.Save();
             }
 
+            if (SettingsSearch.Section("settingsRL", RLStrings.SettingsTitle))
+            using (var settingsRL = Widgets.CollapsibleCard("settingsRL", FontAwesomeIcon.Brain, RLStrings.SettingsTitle, forceOpen: SettingsSearch.ForceOpen))
+            if (settingsRL.Open)
+            {
+                if (P.Config.RLSolverConfig.Draw())
+                    P.Config.Save();
+            }
+
             if (SettingsSearch.Section("settingsRaphael", CommonStrings.RaphaelSolverSettings))
             using (var settingsRaphael = Widgets.CollapsibleCard("settingsRaphael", FontAwesomeIcon.Magic, CommonStrings.RaphaelSolverSettings, forceOpen: SettingsSearch.ForceOpen))
             if (settingsRaphael.Open)

@@ -11,6 +11,7 @@ global using Artisan.Resources.Macros;
 global using Artisan.Resources.Overview;
 global using Artisan.Resources.PatchNotes;
 global using Artisan.Resources.RaphaelCache;
+global using Artisan.Resources.RL;
 global using Artisan.Resources.Settings;
 global using Artisan.Resources.Simulator;
 global using Artisan.Resources.Solvers;

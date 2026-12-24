@@ -223,6 +223,7 @@ namespace Artisan
 
         public bool ReplaceSearch = true;
         public RaphaelSolverSettings RaphaelSolverConfig = new();
+        public CraftingLogic.Solvers.RL.RLSolverSettings RLSolverConfig = new();
         public ConcurrentDictionary<string, MacroSolverSettings.Macro> RaphaelSolverCacheV5 = [];
         public bool RaphaelV5Converted = false;
         public bool ShowLevelingRecipeProgress = true;

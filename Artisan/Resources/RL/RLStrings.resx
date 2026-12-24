@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AllowEarlyAbandon" xml:space="preserve">
+    <value>Allow early Abandon Craft on doomed expert runs</value>
+  </data>
+  <data name="AllowEarlyAbandonHelp" xml:space="preserve">
+    <value>On cheap Expert recipes (or hopeless mid-craft states), allows the solver to use Abandon Craft early when restarting is faster than finishing a low-yield run. Automatically disabled in Safe mode or for expensive materials.</value>
+  </data>
+  <data name="AutoSceneAdaptation" xml:space="preserve">
+    <value>Auto-adapt strategy by recipe &amp; material value</value>
+  </data>
+  <data name="AutoSceneAdaptationHelp" xml:space="preserve">
+    <value>Automatically balances quality vs. crafting speed based on the recipe:
+• Starred / timed-mat / HQ-padded recipes → prioritize max quality and avoid failure.
+• Collectables → optimize scrips/min using in-game tier thresholds and payouts.
+• Expert recipes → prioritize speed on cheap/NPC mats, or max tier on expensive mats.
+When disabled, uses the manual material weight slider below.</value>
+  </data>
+  <data name="EnableLookahead" xml:space="preserve">
+    <value>Enable endgame lookahead search</value>
+  </data>
+  <data name="EnableLookaheadHelp" xml:space="preserve">
+    <value>When the top two candidate actions are close, runs quick background rollouts to the end of the craft to pick the better move. Improves consistency and tier hit rate with negligible latency (~5–10 ms vs. 1.25–2.5 s animation lock).</value>
+  </data>
+  <data name="EnforceZeroFailOnRegular" xml:space="preserve">
+    <value>Enable anti-fail safety shield on regular recipes</value>
+  </data>
+  <data name="EnforceZeroFailOnRegularHelp" xml:space="preserve">
+    <value>Before each step, checks whether a 100% guaranteed completion path still exists under worst-case conditions (assuming RNG actions fail and future conditions are Normal). Any greedy quality action that could risk failing the craft is blocked.
+Applies to regular and high-value recipes; disabled on normal Expert crafts where risk-taking is required.</value>
+  </data>
+  <data name="ExpensiveThreshold" xml:space="preserve">
+    <value>High-value material threshold (Gil)</value>
+  </data>
+  <data name="ExpensiveThresholdHelp" xml:space="preserve">
+    <value>Total ingredient market cost (in Gil) above which an Expert recipe is treated as high-value instead of a speed-craft (default: 15,000 Gil).</value>
+  </data>
+  <data name="LookaheadActive" xml:space="preserve">
+    <value>Lookahead</value>
+  </data>
+  <data name="LookaheadRollouts" xml:space="preserve">
+    <value>Lookahead rollouts</value>
+  </data>
+  <data name="LookaheadRolloutsHelp" xml:space="preserve">
+    <value>Number of simulated rollouts per candidate action (default: 16). Higher values are slightly more accurate; Expert recipes automatically use 2x rollouts.</value>
+  </data>
+  <data name="ManualWeight" xml:space="preserve">
+    <value>Manual material weight (0 = Speed, 1 = Quality)</value>
+  </data>
+  <data name="ManualWeightHelp" xml:space="preserve">
+    <value>Only used when auto-adaptation is disabled. 0.0 maximizes output per minute; 1.0 maximizes HQ/max-tier rate regardless of crafting time.</value>
+  </data>
+  <data name="ModeAuto" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="ModeSafe" xml:space="preserve">
+    <value>Safe</value>
+  </data>
+  <data name="ModeSpeed" xml:space="preserve">
+    <value>Speed</value>
+  </data>
+  <data name="ModelStatusError" xml:space="preserve">
+    <value>Model status: Not loaded ({0})</value>
+  </data>
+  <data name="ModelStatusReady" xml:space="preserve">
+    <value>Model status: Ready</value>
+  </data>
+  <data name="PreferRLByDefault" xml:space="preserve">
+    <value>Use RL Solver by default</value>
+  </data>
+  <data name="PreferRLByDefaultHelp" xml:space="preserve">
+    <value>When enabled, RL Solver takes highest priority for eligible recipes (Lv80+) that do not have another solver manually assigned. Disable this if you prefer Artisan's built-in solvers by default and want to pick RL Solver per recipe.</value>
+  </data>
+  <data name="QueryMarketPrice" xml:space="preserve">
+    <value>Check Universalis market prices for Expert recipes</value>
+  </data>
+  <data name="QueryMarketPriceHelp" xml:space="preserve">
+    <value>Asynchronously checks Universalis ingredient prices in the background for Expert recipes. Recipes costing above the threshold below are treated as high-value (prioritizing max tier); cheaper ones prioritize speed.</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>RL Solver Settings</value>
+  </data>
+  <data name="ShieldActive" xml:space="preserve">
+    <value>Shield</value>
+  </data>
+  <data name="SolverAuto" xml:space="preserve">
+    <value>RL Solver (Auto)</value>
+  </data>
+  <data name="SolverSafe" xml:space="preserve">
+    <value>RL Solver (Safe / Max Quality)</value>
+  </data>
+  <data name="SolverSpeed" xml:space="preserve">
+    <value>RL Solver (Speed)</value>
+  </data>
+  <data name="UnsupportedLevel" xml:space="preserve">
+    <value>RL Solver requires crafter level &gt;= 80 (Lv100 recommended).</value>
+  </data>
+  <data name="UnsupportedNotLoaded" xml:space="preserve">
+    <value>RL model weights not loaded: {0}</value>
+  </data>
+</root>

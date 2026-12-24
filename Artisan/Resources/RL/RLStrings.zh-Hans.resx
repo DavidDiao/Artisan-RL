@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AllowEarlyAbandon" xml:space="preserve">
+    <value>高难无望残局允许提前中断制作</value>
+  </data>
+  <data name="AllowEarlyAbandonHelp" xml:space="preserve">
+    <value>在廉价高难配方开局极差、继续搓的期望收益不如直接重开时（或接管了注定无法完工的残局时），允许模型主动点击“中断制作”止损省时间。在保满模式或贵重原料下会自动禁用。</value>
+  </data>
+  <data name="AutoSceneAdaptation" xml:space="preserve">
+    <value>按配方与原料价值自动调整策略</value>
+  </data>
+  <data name="AutoSceneAdaptationHelp" xml:space="preserve">
+    <value>根据配方类型自动在“追求满品质/保成功”与“追求制作速度”之间做权衡：
+• 带星秘籍 / 含限时材料 / 已垫 HQ 半成品 → 优先保满品质并防炸炉；
+• 常规收藏品 → 读取游戏内三档阈值与工票收益比，优先每分钟工票效率；
+• 高难配方 → 廉价/商店原料优先速度，高价原料优先稳冲高档。
+关闭后，将统一按下方手动设置的原料价值权重执行。</value>
+  </data>
+  <data name="EnableLookahead" xml:space="preserve">
+    <value>启用前瞻搜索</value>
+  </data>
+  <data name="EnableLookaheadHelp" xml:space="preserve">
+    <value>当模型对前两个候选技能拿不准时，在后台线程快速推演多局到终局再做决定，能明显提高满档率与稳定性。单步仅耗时几毫秒（远低于游戏 1.25~2.5 秒技能硬直），建议保持开启。</value>
+  </data>
+  <data name="EnforceZeroFailOnRegular" xml:space="preserve">
+    <value>常规配方启用防炸炉保护</value>
+  </data>
+  <data name="EnforceZeroFailOnRegularHelp" xml:space="preserve">
+    <value>每步选技能前，在最坏情况假设下（概率技能按失败算、后续球色按白球算）校验执行后是否仍存在 100% 能推满进展的路径。任何可能导致炸炉的贪品质动作都会被拦截。
+仅作用于常规及贵重配方；高难博弈配方默认不开启。</value>
+  </data>
+  <data name="ExpensiveThreshold" xml:space="preserve">
+    <value>高价值原料市价阈值 (Gil)</value>
+  </data>
+  <data name="ExpensiveThresholdHelp" xml:space="preserve">
+    <value>单次制作原料总市价超过该金币数时，视为高价值原料并偏向保高档（默认 15,000 Gil）。</value>
+  </data>
+  <data name="LookaheadActive" xml:space="preserve">
+    <value>前瞻</value>
+  </data>
+  <data name="LookaheadRollouts" xml:space="preserve">
+    <value>前瞻推演局数</value>
+  </data>
+  <data name="LookaheadRolloutsHelp" xml:space="preserve">
+    <value>每个候选动作的模拟推演局数（默认 16，高难自动翻倍）。数值越高越稳，默认即可。</value>
+  </data>
+  <data name="ManualWeight" xml:space="preserve">
+    <value>手动原料价值权重（0=速度优先，1=品质优先）</value>
+  </data>
+  <data name="ManualWeightHelp" xml:space="preserve">
+    <value>仅在关闭自动策略时生效。0.0 偏向最高单位时间效率，1.0 不计耗时尽量拉满品质/档位。</value>
+  </data>
+  <data name="ModeAuto" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="ModeSafe" xml:space="preserve">
+    <value>保满</value>
+  </data>
+  <data name="ModeSpeed" xml:space="preserve">
+    <value>速刷</value>
+  </data>
+  <data name="ModelStatusError" xml:space="preserve">
+    <value>模型状态：未加载（{0}）</value>
+  </data>
+  <data name="ModelStatusReady" xml:space="preserve">
+    <value>模型状态：已就绪</value>
+  </data>
+  <data name="PreferRLByDefault" xml:space="preserve">
+    <value>默认优先使用 RL 求解器</value>
+  </data>
+  <data name="PreferRLByDefaultHelp" xml:space="preserve">
+    <value>开启后，未手动指定求解器的满级/80级以上配方会默认选用 RL 求解器。如果希望默认继续用 Artisan 原版求解器、只在特定配方手动切换 RL，可关闭此项。</value>
+  </data>
+  <data name="QueryMarketPrice" xml:space="preserve">
+    <value>高难配方自动查询 Universalis 原料市价</value>
+  </data>
+  <data name="QueryMarketPriceHelp" xml:space="preserve">
+    <value>高难配方时在后台异步查询原料板子总价（不卡界面）。单次制作成本高于下方阈值时按贵重原料稳冲高档，低于阈值时按廉价原料优先速度。</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>RL 求解器设置</value>
+  </data>
+  <data name="ShieldActive" xml:space="preserve">
+    <value>防炸护盾</value>
+  </data>
+  <data name="SolverAuto" xml:space="preserve">
+    <value>RL 求解器（自动）</value>
+  </data>
+  <data name="SolverSafe" xml:space="preserve">
+    <value>RL 求解器（防炸炉保满）</value>
+  </data>
+  <data name="SolverSpeed" xml:space="preserve">
+    <value>RL 求解器（效率优先）</value>
+  </data>
+  <data name="UnsupportedLevel" xml:space="preserve">
+    <value>RL 求解器需要能工巧匠等级 &gt;= 80（推荐满级 Lv100）。</value>
+  </data>
+  <data name="UnsupportedNotLoaded" xml:space="preserve">
+    <value>RL 模型权重未加载：{0}</value>
+  </data>
+</root>

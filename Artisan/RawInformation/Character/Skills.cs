@@ -10,6 +10,7 @@ namespace Artisan.RawInformation.Character
         None = 0,
         TouchCombo = 1,
         TouchComboRefined = 2,
+        AbandonCraft = 3,
 
         BasicSynthesis = 100001, // 120p progress, 10dur cost
         CarefulSynthesis = 100203, // 180p progress, 7cp + 10 dur cost
@@ -79,8 +80,9 @@ namespace Artisan.RawInformation.Character
 
         public static int Level(this Skills skill)
         {
+            if (skill == Skills.AbandonCraft) return 1;
             var id = skill.ActionId(Job.CRP);
-            return id >= 100000 ? LuminaSheets.CraftActions[id].ClassJobLevel : LuminaSheets.ActionSheet[id].ClassJobLevel;
+            return id == 0 ? 1 : id >= 100000 ? LuminaSheets.CraftActions[id].ClassJobLevel : LuminaSheets.ActionSheet[id].ClassJobLevel;
         }
 
         public static uint ActionId(this Skills skill, Job job) => skill is Skills.MaterialMiracle ? (uint)Skills.MaterialMiracle : skill is Skills.SteadyHand ? (uint)Skills.SteadyHand : job is >= Job.CRP and <= Job.CUL ? _skillToAction[SkillIndex(skill), job - Job.CRP] : 0;
@@ -89,7 +91,7 @@ namespace Artisan.RawInformation.Character
         {
             foreach (Skills skill in (Skills[])Enum.GetValues(typeof(Skills)))
             {
-                if (skill is Skills.None or Skills.TouchCombo or Skills.TouchComboRefined) continue;
+                if (skill is Skills.None or Skills.TouchCombo or Skills.TouchComboRefined or Skills.AbandonCraft) continue;
                 AssignActionIDs(skill);
             }
         }
